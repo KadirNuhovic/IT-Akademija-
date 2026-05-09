@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - E-Commerce</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Minimal custom CSS - mostly using Bootstrap utilities */
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .order-summary {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .product-item {
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        /* Prevent horizontal scroll */
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <h2><a href="index.html" style="text-decoration: none; color: inherit;">E-Commerce</a></h2>
+            </div>
+            
+            <ul class="primary-nav">
+                <li><a href="index.html">Početna</a></li>
+                <li><a href="#">Prodavnica</a></li>
+                <li><a href="#">O nama</a></li>
+                <li><a href="#">Kontakt</a></li>
+                <li><a href="checkout.html" style="background: rgba(255, 255, 255, 0.2);">Checkout</a></li>
+            </ul>
+            
+            <div class="actions">
+                <div class="search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <span>Search</span>
+                </div>
+                
+                <div class="cart">
+                    <a href="checkout.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 2 6 9H3l3 7h12l3-7h-3l-3-7z"></path>
+                            <path d="M9 2V6"></path>
+                            <path d="M15 2V6"></path>
+                        </svg>
+                        <span>Cart</span>
+                    </a>
+                </div>
+                
+                <div class="login">
+                    <a href="login.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Login</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <main class="container my-5">
+        <div class="row">
+        
+            <div class="col-12">
+                <h1 class="text-center mb-5">Checkout</h1>
+            </div>
+        </div>
+
+        <div class="row g-4">
+           
+            <div class="col-12 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-4">
+                            <i class="bi bi-truck me-2"></i>Informacije o isporuci
+                        </h2>
+                        
+                        <form>
+                    
+                            <div class="row g-3 mb-4">
+                                <div class="col-12">
+                                    <h5 class="mb-3">Lični podaci</h5>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">Ime *</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Prezime *</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="email" class="form-label">Email adresa *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="phone" class="form-label">Telefon *</label>
+                                    <input type="tel" class="form-control" id="phone" pattern="[0-9]{9,12}" required>
+                                </div>
+                            </div>
+
+                            
+                            <div class="row g-3 mb-4">
+                                <div class="col-12">
+                                    <h5 class="mb-3">Adresa isporuke</h5>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="address" class="form-label">Ulica i broj *</label>
+                                    <input type="text" class="form-control" id="address" required>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label for="zipCode" class="form-label">Poštanski broj *</label>
+                                    <input type="text" class="form-control" id="zipCode" pattern="[0-9]{5}" required>
+                                </div>
+                                
+                                <div class="col-md-8">
+                                    <label for="city" class="form-label">Grad *</label>
+                                    <input type="text" class="form-control" id="city" required>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="country" class="form-label">Država *</label>
+                                    <select class="form-select" id="country" required>
+                                        <option value="">Izaberite državu...</option>
+                                        <option value="RS" selected>Srbija</option>
+                                        <option value="BA">Bosna i Hercegovina</option>
+                                        <option value="HR">Hrvatska</option>
+                                        <option value="ME">Crna Gora</option>
+                                        <option value="MK">Severna Makedonija</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                    
+                            <div class="mb-4">
+                                <h5 class="mb-3">Način isporuke</h5>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="shippingMethod" 
+                                           id="standardShipping" value="standard" checked>
+                                    <label class="form-check-label" for="standardShipping">
+                                        Standardna isporuka (3-5 radnih dana) - 300 RSD
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="shippingMethod" 
+                                           id="expressShipping" value="express">
+                                    <label class="form-check-label" for="expressShipping">
+                                        Ekspres isporuka (1-2 radna dana) - 500 RSD
+                                    </label>
+                                </div>
+                            </div>
+
+                           
+                            <div class="mb-4">
+                                <h5 class="mb-3">Način plaćanja</h5>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" 
+                                           id="cardPayment" value="card" checked>
+                                    <label class="form-check-label" for="cardPayment">
+                                        <i class="bi bi-credit-card me-1"></i> Karticom
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" 
+                                           id="cashPayment" value="cash">
+                                    <label class="form-check-label" for="cashPayment">
+                                        <i class="bi bi-cash me-1"></i> Pouzećem
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" 
+                                           id="bankPayment" value="bank">
+                                    <label class="form-check-label" for="bankPayment">
+                                        <i class="bi bi-bank me-1"></i> Bankovnim transferom
+                                    </label>
+                                </div>
+                            </div>
+
+                           
+                            <div class="mb-4">
+                                <label for="orderNotes" class="form-label">Napomene za porudžbinu</label>
+                                <textarea class="form-control" id="orderNotes" rows="3" 
+                                          placeholder="Unesite eventualne napomene..."></textarea>
+                            </div>
+
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-check-circle me-2"></i>Naruči
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        
+            <div class="col-12 col-lg-6">
+                <div class="card shadow-sm order-summary">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-4">
+                            <i class="bi bi-receipt me-2"></i>Sažetak porudžbine
+                        </h2>
+                        
+                       
+                        <div class="mb-4">
+                            <div class="product-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="d-flex">
+                                        <img src="img/hmtl.png" alt="Proizvod 1" class="me-3" 
+                                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                        <div>
+                                            <h6 class="mb-1">Proizvod 1</h6>
+                                            <small class="text-muted">Količina: 1</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <strong>1.200,00 RSD</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="product-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="d-flex">
+                                        <img src="img/download.png" alt="Proizvod 2" class="me-3" 
+                                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                        <div>
+                                            <h6 class="mb-1">Proizvod 2</h6>
+                                            <small class="text-muted">Količina: 2</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <strong>3.000,00 RSD</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="product-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="d-flex">
+                                        <img src="img/js.png" alt="Proizvod 3" class="me-3" 
+                                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                        <div>
+                                            <h6 class="mb-1">Proizvod 3</h6>
+                                            <small class="text-muted">Količina: 1</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <strong>950,00 RSD</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                      
+                        <div class="border-top pt-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Ukupno proizvodi:</span>
+                                <span>5.150,00 RSD</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Troškovi isporuke:</span>
+                                <span id="shippingCost">300,00 RSD</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Porez (20%):</span>
+                                <span>1.090,00 RSD</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Popust (kod: SAVE10):</span>
+                                <span class="text-success">-515,00 RSD</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <h5>Ukupno za plaćanje:</h5>
+                                <h5 class="text-primary" id="totalAmount">6.025,00 RSD</h5>
+                            </div>
+                        </div>
+
+                       
+                        <div class="mt-4">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Unesite promo kod..." 
+                                       id="promoCode">
+                                <button class="btn btn-outline-secondary" type="button" id="applyPromo">
+                                    Primeni
+                                </button>
+                            </div>
+                        </div>
+
+                       
+                        <div class="mt-4 text-center">
+                            <small class="text-muted">
+                                <i class="bi bi-shield-check me-1"></i>
+                                Sigurna plaćanja zaštićena SSL sertifikatom
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mt-3">
+                    <div class="card-body p-3">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <i class="bi bi-truck fs-3 text-primary"></i>
+                                <small class="d-block mt-1">Brza isporuka</small>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-shield-check fs-3 text-success"></i>
+                                <small class="d-block mt-1">Sigurna plaćanja</small>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-arrow-repeat fs-3 text-info"></i>
+                                <small class="d-block mt-1">Povrat robe</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+  
+    <footer>
+        <div class="footer-wrap">
+            <div class="footer1">
+                <section>
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Sale</a></li>
+                    </ul>
+                </section>
+                
+                <section>
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </section>
+                
+                <section>
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </section>
+            </div>
+            
+            <div class="footer2">
+                <div class="footer-text">
+                    <p>&copy; E-Commerce. All rights reserved.</p>
+                </div>
+                <div class="social-media">
+                    <a href="#" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    </body>
+</html>
